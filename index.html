@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100b19">
+<title>مافیا</title>
+<style>
+:root{
+ --bg:#100b19;--panel:#1c1429;--red:#ff315c;
+ --purple:#a855f7;--pink:#ff4ca5;
+ --white:#f8f1ff;--muted:#a99bb8;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;color:var(--white);font-family:Tahoma,Arial;
+ background:radial-gradient(circle at 90% 0%,#45123f 0,transparent 35%),
+ radial-gradient(circle at 0% 50%,#251052 0,transparent 35%),var(--bg);
+ min-height:100vh;
+}
+header{
+ padding:22px 18px;display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #482450;
+ background:#100b19dd;position:sticky;top:0;z-index:5;
+}
+.logo{font-size:27px;font-weight:900;text-shadow:0 0 15px var(--purple)}
+.logo span{color:var(--red)}
+.sub{font-size:11px;color:var(--muted);margin-top:7px}
+.crown{font-size:36px;color:var(--red);text-shadow:0 0 16px var(--red)}
+main{max-width:760px;margin:auto;padding:17px}
+.welcome{
+ padding:22px;border-radius:20px;
+ background:linear-gradient(130deg,#39113e,#191326);
+ border:1px solid #813e9c;
+ box-shadow:0 0 22px #a855f722;
+}
+h2{font-size:21px;margin:0 0 10px}
+p{font-size:13px;color:#c6b5d5;line-height:2}
+.date{font-size:12px;color:#e5b7ff;margin-top:12px}
+h3{font-size:17px;margin:24px 0 13px}
+.stats,.actions{
+ display:grid;grid-template-columns:1fr 1fr;gap:12px
+}
+.card{
+ background:linear-gradient(145deg,#281633,#17111f);
+ border:1px solid #71408d;border-radius:17px;padding:17px;
+ min-height:110px;
+}
+.card.red{border-color:#a92d50;box-shadow:0 0 14px #ff315c18}
+.emoji{font-size:24px}
+.label{font-size:12px;color:var(--muted);margin-top:10px}
+.value{font-size:21px;font-weight:bold;margin-top:8px}
+.action{
+ background:#21152c;color:white;border:1px solid #75428e;
+ border-radius:15px;padding:17px 8px;font-family:inherit;
+ font-size:13px;cursor:pointer;
+}
+.action:active{box-shadow:0 0 15px var(--purple)}
+.action span{display:block;font-size:26px;margin-bottom:9px}
+footer{text-align:center;color:#806d91;font-size:11px;padding:30px}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <div class="logo">MAFIA<span>♠</span></div>
+  <div class="sub">سیستم مدیریت بازی‌های مافیا</div>
+ </div>
+ <div class="crown">♛</div>
+</header>
+
+<main>
+ <div class="welcome">
+  <h2>به دنیای مافیا خوش آمدی ♠</h2>
+  <p>بازی‌ها، بازیکنان و حساب‌وکتاب دک‌هایت را از یک‌جا مدیریت کن.</p>
+  <div class="date" id="today"></div>
+ </div>
+
+ <h3>وضعیت کلی</h3>
+ <div class="stats">
+  <div class="card">
+   <div class="emoji">♟️</div>
+   <div class="label">بازیکنان</div>
+   <div class="value" id="players">۰</div>
+  </div>
+  <div class="card red">
+   <div class="emoji">🃏</div>
+   <div class="label">بازی‌ها</div>
+   <div class="value" id="games">۰</div>
+  </div>
+  <div class="card">
+   <div class="emoji">♠</div>
+   <div class="label">دک‌ها</div>
+   <div class="value" id="decks">۰</div>
+  </div>
+  <div class="card red">
+   <div class="emoji">💰</div>
+   <div class="label">درآمد کل</div>
+   <div class="value" id="income">۰</div>
+  </div>
+ </div>
+
+ <h3>دسترسی سریع</h3>
+ <div class="actions">
+  <button class="action"><span>👤</span>بازیکنان</button>
+  <button class="action"><span>🎴</span>ثبت بازی جدید</button>
+  <button class="action"><span>♠️</span>مدیریت دک‌ها</button>
+  <button class="action"><span>📊</span>گزارش مالی</button>
+ </div>
+</main>
+
+<footer>MAFIA MANAGEMENT SYSTEM<br>© All Rights Reserved</footer>
+
+<script>
+const formatter=new Intl.DateTimeFormat(
+ 'fa-IR-u-ca-persian',{dateStyle:'full'}
+);
+document.getElementById('today').textContent=
+ '📅 امروز: '+formatter.format(new Date());
+
+const saved=localStorage.getItem('mafia_data');
+const data=saved?JSON.parse(saved):{
+ players:[],games:[],decks:[],income:0
+};
+
+document.getElementById('players').textContent=
+ data.players.length.toLocaleString('fa-IR');
+document.getElementById('games').textContent=
+ data.games.length.toLocaleString('fa-IR');
+document.getElementById('decks').textContent=
+ data.decks.length.toLocaleString('fa-IR');
+document.getElementById('income').textContent=
+ (data.income||0).toLocaleString('fa-IR');
+</script>
+</body>
+</html>
