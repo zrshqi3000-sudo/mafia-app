@@ -51,7 +51,8 @@ jobs:
 
       - name: Create Android project
         run: npx cap add android
-         - name: Prepare app icon
+
+      - name: Prepare icon assets
         run: |
           mkdir -p assets
           cp icon-only.png assets/icon-only.png
@@ -77,3 +78,4 @@ jobs:
           name: Mafia-Android-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
