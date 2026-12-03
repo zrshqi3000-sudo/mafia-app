@@ -1,5 +1,5 @@
 
-name: Build Mafia Android APK
+name: Build MAFIA APK
 
 on:
   workflow_dispatch:
