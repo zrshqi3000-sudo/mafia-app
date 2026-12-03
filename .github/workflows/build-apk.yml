@@ -51,6 +51,16 @@ jobs:
 
       - name: Create Android project
         run: npx cap add android
+         - name: Prepare app icon
+        run: |
+          mkdir -p assets
+          cp icon-only.png assets/icon-only.png
+          cp icon-only.png assets/splash.png
+
+      - name: Generate Android icons
+        run: |
+          npm install @capacitor/assets
+          npx capacitor-assets generate --android
 
       - name: Sync Android project
         run: npx cap sync android
