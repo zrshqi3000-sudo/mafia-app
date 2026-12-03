@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111014">
+<title>مافیا | مدیریت بازی</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+:root{--bg:#100f12;--panel:#19171c;--panel2:#211d23;--line:#393039;--gold:#c8a66a;--gold2:#e4c78f;--red:#7f2639;--red2:#a33b50;--text:#f4eee5;--muted:#a79ba0;--green:#7da58a;--shadow:0 18px 45px #0008}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#42202b 0,transparent 35%),var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{max-width:1120px;margin:auto;padding:20px 18px 100px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 4px 24px;border-bottom:1px solid #ffffff12}
+.brand{display:flex;align-items:center;gap:12px}.brandmark{width:48px;height:48px;border:1px solid #b9935c;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#2c2023,#111);color:var(--gold2);box-shadow:inset 0 0 20px #9a5c3022}.brandmark svg{width:27px;height:27px}.brand h1{font-size:19px;margin:0;font-weight:800;letter-spacing:.5px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:2px}.date{color:var(--gold2);font-size:12px;border:1px solid #a77c493b;border-radius:30px;padding:8px 12px}
+.hero{margin:24px 0 20px;padding:25px;border:1px solid #98734355;border-radius:22px;background:linear-gradient(120deg,#281b22,#19171c 58%,#21171b);box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:after{content:"♠";position:absolute;left:25px;top:-35px;font:180px Georgia;color:#d0ad6b0c}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:1px}.hero h2{font-size:25px;margin:7px 0 5px}.hero p{margin:0;color:#c0b3b0;font-size:13px;max-width:520px;line-height:2}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 26px}.stat{padding:16px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#211e23,#171519)}.stat span{font-size:11px;color:var(--muted)}.stat strong{display:block;color:var(--gold2);font-size:23px;margin-top:6px}
+.tabs{display:flex;gap:8px;overflow:auto;padding:5px 0 16px;scrollbar-width:none}.tab{white-space:nowrap;border:1px solid var(--line);background:#1b191e;color:#b9adb0;border-radius:12px;padding:10px 15px;font-size:12px}.tab.active{background:linear-gradient(120deg,#6e2638,#3c2029);border-color:#a66a61;color:#fff}
+.section{display:none}.section.active{display:block}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 16px}.section-head h3{margin:0;font-size:17px}.muted{color:var(--muted);font-size:12px}
+.btn{border:1px solid #a47d4d;background:linear-gradient(135deg,#d2b178,#9e7547);color:#171216;border-radius:12px;padding:10px 15px;font-weight:700;font-size:12px}.btn.secondary{background:#28232a;border-color:#51424a;color:var(--gold2)}.btn.danger{background:#4b202c;border-color:#7d3949;color:#f4dce0}.btn.small{padding:7px 10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:linear-gradient(145deg,#211e23,#18161a);border:1px solid var(--line);border-radius:17px;padding:16px;min-width:0}.card h4{margin:0 0 7px;font-size:14px}.card p{margin:0;color:var(--muted);font-size:12px;line-height:1.9}
+.row{display:flex;align-items:center;gap:9px}.between{justify-content:space-between}.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}.field label{font-size:11px;color:#c7b9b7}.field input,.field select,.field textarea,.search{width:100%;border:1px solid #4a3b43;background:#121115;color:var(--text);border-radius:11px;padding:11px 12px;outline:none}.field input:focus,.field select:focus,.field textarea:focus,.search:focus{border-color:var(--gold)}
+.list{display:flex;flex-direction:column;gap:8px}.item{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #3b3339;background:#1a181d;border-radius:13px;padding:11px 12px}.item-main{min-width:0}.item-main strong{font-size:13px}.item-main small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.pill{font-size:10px;color:var(--gold2);border:1px solid #96714466;border-radius:20px;padding:4px 8px;white-space:nowrap}
+.empty{border:1px dashed #51434a;border-radius:16px;padding:28px 15px;text-align:center;color:var(--muted);font-size:12px;line-height:2}
+.modal-wrap{position:fixed;inset:0;background:#08070bd9;display:none;align-items:flex-end;justify-content:center;padding:12px;z-index:10}.modal-wrap.show{display:flex}.modal{width:min(620px,100%);max-height:92vh;overflow:auto;background:#1a171d;border:1px solid #755b48;border-radius:22px;padding:18px;box-shadow:0 25px 80px #000b}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.modal-head h3{margin:0;font-size:16px}.close{background:#30272d;color:#eee;border:0;border-radius:9px;width:34px;height:34px}
+.player-picker{border:1px solid var(--line);border-radius:14px;padding:10px;margin-top:8px}.picker-top{display:flex;gap:8px}.picker-top .search{flex:1}.player-list{max-height:260px;overflow:auto;margin-top:8px;display:flex;flex-direction:column;gap:5px}.player-choice{display:flex;align-items:center;gap:10px;padding:9px;border-radius:10px;background:#211e23;font-size:12px}.player-choice input{accent-color:var(--gold);width:17px;height:17px}.player-choice span{flex:1}.notice{font-size:11px;color:var(--green);margin-top:8px}
+.role-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.role{padding:11px;border:1px solid #4a3a43;border-radius:12px;background:#211d23}.role strong{font-size:12px}.role small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.bottom-note{text-align:center;color:#756b70;font-size:10px;margin:35px 0 0}
+@media(max-width:650px){.app{padding:14px 13px 90px}.hero{padding:20px}.hero h2{font-size:21px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:19px}.grid{grid-template-columns:1fr}.section-head{align-items:flex-start}.top{padding-bottom:18px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div class="brand"><div class="brandmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 4.5 12a4.2 4.2 0 0 0 7.5 2.5A4.2 4.2 0 0 0 19.5 12L12 3Z"/><path d="M12 14.5V21m-3 0h6"/></svg></div><div><h1>مافیا</h1><small>سامانه مدیریت بازی و سناریو</small></div></div>
+ <div class="date" id="today">امروز</div>
+</header>
+<section class="hero"><div class="eyebrow">MAFIA MANAGEMENT</div><h2>میز بازی، تحت کنترل تو</h2><p>بازی‌ها، بازیکنان، سناریوها و نقش‌ها را از یک پنل منظم مدیریت کن. اطلاعات روی همین دستگاه نگهداری می‌شوند.</p></section>
+<div class="stats">
+ <div class="stat"><span>بازیکنان ثبت‌شده</span><strong id="statPlayers">۰</strong></div>
+ <div class="stat"><span>بازی‌های ثبت‌شده</span><strong id="statGames">۰</strong></div>
+ <div class="stat"><span>دک‌های ساخته‌شده</span><strong id="statDecks">۰</strong></div>
+</div>
+<nav class="tabs">
+ <button class="tab active" data-tab="home">نمای کلی</button><button class="tab" data-tab="games">بازی‌ها و دک‌ها</button><button class="tab" data-tab="players">بازیکنان</button><button class="tab" data-tab="scenarios">سناریوها و نقش‌ها</button>
+</nav>
+<section class="section active" id="home">
+ <div class="section-head"><div><h3>مرکز فرماندهی</h3><div class="muted">دسترسی سریع به بخش‌های اصلی</div></div></div>
+ <div class="grid">
+  <div class="card"><h4>ثبت بازی جدید</h4><p>بازیکنان را انتخاب کن یا همان لحظه بازیکن تازه بساز.</p><button class="btn" onclick="openGameModal()">شروع ثبت بازی</button></div>
+  <div class="card"><h4>مدیریت سناریوها</h4><p>سناریو، نقش‌ها و تعداد هر نقش را تعریف کن.</p><button class="btn secondary" onclick="tabTo('scenarios')">ورود به سناریوها</button></div>
+  <div class="card"><h4>پرونده بازیکنان</h4><p>فهرست بازیکنان و اطلاعات پایه آن‌ها.</p><button class="btn secondary" onclick="tabTo('players')">مشاهده بازیکنان</button></div>
+  <div class="card"><h4>دک‌های ثبت‌شده</h4><p>جزئیات دک‌ها و وضعیت تقسیم نقش‌ها.</p><button class="btn secondary" onclick="tabTo('games')">مشاهده بازی‌ها</button></div>
+ </div>
+</section>
+<section class="section" id="games">
+ <div class="section-head"><div><h3>بازی‌ها و دک‌ها</h3><div class="muted">هر بازی می‌تواند چند دک داشته باشد.</div></div><button class="btn" onclick="openGameModal()">+ بازی جدید</button></div>
+ <div id="gamesList" class="list"></div>
+ <div class="section-head" style="margin-top:24px"><div><h3>آخرین دک‌ها</h3><div class="muted">برای مشاهده برگه و تقسیم نقش وارد دک شو.</div></div></div>
+ <div id="decksList" class="list"></div>
+</section>
+<section class="section" id="players">
+ <div class="section-head"><div><h3>پرونده بازیکنان</h3><div class="muted">ثبت و جست‌وجوی بازیکنان</div></div><button class="btn" onclick="openPlayerModal()">+ بازیکن جدید</button></div>
+ <input class="search" id="playerSearch" placeholder="جست‌وجو بر اساس نام یا شماره..." oninput="renderPlayers()">
+ <div id="playersList" class="list" style="margin-top:12px"></div>
+</section>
+<section class="section" id="scenarios">
+ <div class="section-head"><div><h3>کتابخانه سناریوها</h3><div class="muted">سناریوها و ترکیب نقش‌ها را خودت بساز.</div></div><button class="btn" onclick="openScenarioModal()">+ سناریوی جدید</button></div>
+ <div id="scenariosList" class="grid"></div>
+</section>
+<div class="bottom-note">MAFIA • نسخه پایه مدیریت بازی • اطلاعات محلی دستگاه</div>
+</div>
+<div class="modal-wrap" id="modalWrap" onclick="if(event.target===this)closeModal()"><div class="modal" id="modal"></div></div>
+<script>
+const KEY='mafia_pro_v1';
+let db=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{players:[],games:[],decks:[],scenarios:[]}}catch(e){return {players:[],games:[],decks:[],scenarios:[]}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function fa(n){return Number(n||0).toLocaleString('fa-IR')}
+function today(){return new Intl.DateTimeFormat('fa-IR-u-ca-persian',{dateStyle:'full'}).format(new Date())}
+document.getElementById('today').textContent=today();
+function tabTo(name){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===name));}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>tabTo(b.dataset.tab));
+function openModal(html){document.getElementById('modal').innerHTML=html;document.getElementById('modalWrap').classList.add('show')}
+function closeModal(){document.getElementById('modalWrap').classList.remove('show')}
+function openPlayerModal(){openModal(`<div class="modal-head"><h3>ثبت بازیکن جدید</h3><button class="close" onclick="closeModal()">×</button></div><div class="field"><label>نام و نام خانوادگی</label><input id="pName" placeholder="نام بازیکن"></div><div class="field"><label>شماره تماس (اختیاری)</label><input id="pPhone" inputmode="tel" placeholder="09..."></div><div class="field"><label>سطح بازیکن</label><select id="pLevel"><option>تازه‌کار</option><option>متوسط</option><option>حرفه‌ای</option><option>Elite</option></select></div><button class="btn" onclick="addPlayer()">ذخیره بازیکن</button>`)}
+function addPlayer(){let name=document.getElementById('pName').value.trim();if(!name)return alert('نام بازیکن را وارد کن.');db.players.push({id:id(),name,phone:document.getElementById('pPhone').value.trim(),level:document.getElementById('pLevel').value});save();closeModal()}
+function renderPlayers(){let q=(document.getElementById('playerSearch')?.value||'').trim().toLowerCase();let rows=db.players.filter(p=>(p.name+' '+p.phone).toLowerCase().includes(q));document.getElementById('playersList').innerHTML=rows.length?rows.map(p=>`<div class="item"><div class="item-main"><strong>${esc(p.name)}</strong><small>${esc(p.level)} · ${esc(p.phone||'بدون شماره')}</small></div><button class="btn small secondary" onclick="deletePlayer('${p.id}')">حذف</button></div>`).join(''):'<div class="empty">هنوز بازیکنی ثبت نشده است.</div>'}
+function deletePlayer(pid){if(confirm('این بازیکن حذف شود؟')){db.players=db.players.filter(p=>p.id!==pid);save()}}
+function openGameModal(){openModal(`<div class="modal-head"><h3>ثبت بازی جدید</h3><button class="close" onclick="closeModal()">×</button></div><div class="field"><label>عنوان یا نام میز</label><input id="gName" placeholder="مثلاً بازی پنجشنبه شب"></div><div class="field"><label>تاریخ</label><input id="gDate" type="date" value="${new Date().toISOString().slice(0,10)}"></div><div class="row between"><b style="font-size:12px">انتخاب بازیکنان</b><button class="btn small secondary" onclick="openInlinePlayer()">+ بازیکن جدید</button></div><div class="player-picker"><input class="search" id="gamePlayerSearch" placeholder="جست‌وجوی بازیکن..." oninput="renderGamePicker()"><div class="player-list" id="gamePlayerList"></div><div class="notice" id="pickedCount">۰ بازیکن انتخاب شده</div></div><div class="field"><label>تعداد بازیکنان انتخاب‌شده</label><small class="muted">تیک‌ها با جست‌وجو پاک نمی‌شوند.</small></div><button class="btn" onclick="createGame()">ثبت بازی</button>`);window.gameSelected=new Set();renderGamePicker()}
+function renderGamePicker(){let q=(document.getElementById('gamePlayerSearch')?.value||'').toLowerCase();let list=db.players.filter(p=>p.name.toLowerCase().includes(q)||p.phone.includes(q));document.getElementById('gamePlayerList').innerHTML=list.map(p=>`<label class="player-choice"><input type="checkbox" ${gameSelected.has(p.id)?'checked':''} onchange="toggleGamePlayer('${p.id}',this.checked)"><span>${esc(p.name)}</span><small>${esc(p.level)}</small></label>`).join('')||'<div class="empty">بازیکنی پیدا نشد. از دکمه افزودن بازیکن جدید استفاده کن.</div>';document.getElementById('pickedCount').textContent=fa(gameSelected.size)+' بازیکن انتخاب شده'}
+function toggleGamePlayer(pid,on){on?gameSelected.add(pid):gameSelected.delete(pid);document.getElementById('pickedCount').textContent=fa(gameSelected.size)+' بازیکن انتخاب شده'}
+function openInlinePlayer(){let back=document.getElementById('modal').innerHTML;openModal(`<div class="modal-head"><h3>افزودن بازیکن به بازی</h3><button class="close" onclick="restoreGameModal()">×</button></div><div class="field"><label>نام بازیکن</label><input id="ipName" placeholder="نام بازیکن"></div><div class="field"><label>شماره تماس (اختیاری)</label><input id="ipPhone"></div><div class="field"><label>سطح</label><select id="ipLevel"><option>تازه‌کار</option><option>متوسط</option><option>حرفه‌ای</option><option>Elite</option></select></div><button class="btn" onclick="saveInlinePlayer()">ذخیره و انتخاب بازیکن</button>`);window.gameModalHTML=back}
+function restoreGameModal(){openModal(gameModalHTML);renderGamePicker()}
+function saveInlinePlayer(){let name=document.getElementById('ipName').value.trim();if(!name)return alert('نام را وارد کن.');let p={id:id(),name,phone:document.getElementById('ipPhone').value.trim(),level:document.getElementById('ipLevel').value};db.players.push(p);gameSelected.add(p.id);localStorage.setItem(KEY,JSON.stringify(db));restoreGameModal()}
+function createGame(){let name=document.getElementById('gName').value.trim()||'بازی جدید';let date=document.getElementById('gDate').value;let game={id:id(),name,date,playerIds:[...gameSelected],created:Date.now()};db.games.unshift(game);save();closeModal();tabTo('games')}
+function openScenarioModal(){openModal(`<div class="modal-head"><h3>ساخت سناریو</h3><button class="close" onclick="closeModal()">×</button></div><div class="field"><label>نام سناریو</label><input id="sName" placeholder="مثلاً کلاسیک"></div><div class="field"><label>توضیحات</label><textarea id="sDesc" rows="2" placeholder="قوانین یا توضیح کوتاه"></textarea></div><div class="field"><label>تعداد بازیکنان پیشنهادی</label><input id="sCount" type="number" min="1" value="10"></div><button class="btn" onclick="addScenario()">ساخت سناریو</button>`)}
+function addScenario(){let name=document.getElementById('sName').value.trim();if(!name)return alert('نام سناریو الزامی است.');db.scenarios.push({id:id(),name,desc:document.getElementById('sDesc').value.trim(),count:+document.getElementById('sCount').value||10,roles:[]});save();closeModal()}
+function addRole(sid){let name=prompt('نام نقش؟');if(!name)return;let team=prompt('گروه نقش را وارد کن: شهروند / مافیا / مستقل','شهروند')||'شهروند';let count=Math.max(1,+prompt('تعداد این نقش در سناریو؟','1')||1);let s=db.scenarios.find(x=>x.id===sid);s.roles.push({id:id(),name,team,count});save()}
+function deleteScenario(sid){if(confirm('سناریو حذف شود؟')){db.scenarios=db.scenarios.filter(s=>s.id!==sid);save()}}
+function renderScenarios(){document.getElementById('scenariosList').innerHTML=db.scenarios.length?db.scenarios.map(s=>`<div class="card"><div class="row between"><h4>${esc(s.name)}</h4><span class="pill">${fa(s.count)} نفر</span></div><p>${esc(s.desc||'بدون توضیحات')}</p><div class="muted" style="margin:12px 0">نقش‌ها: ${fa(s.roles.length)}</div><div class="role-grid">${s.roles.map(r=>`<div class="role"><strong>${esc(r.name)}</strong><small>${esc(r.team)} · ${fa(r.count)} عدد</small></div>`).join('')}</div><div class="row" style="margin-top:12px"><button class="btn small" onclick="addRole('${s.id}')">+ افزودن نقش</button><button class="btn small danger" onclick="deleteScenario('${s.id}')">حذف سناریو</button></div></div>`).join(''):'<div class="empty">هنوز سناریویی نساخته‌ای.</div>'}
+function createDeck(gid){let game=db.games.find(g=>g.id===gid);if(!game)return;let name=prompt('نام دک؟','دک اول');if(name===null)return;let sOptions=db.scenarios.map((s,i)=>`${i+1}. ${s.name}`).join('\n');let sIndex= db.scenarios.length?+prompt('شماره سناریو:\n'+sOptions,'1')-1:-1;let scenario=db.scenarios[sIndex];let pct=Math.min(100,Math.max(0,+prompt('درصد گرداننده؟','20')||0));db.decks.unshift({id:id(),gameId:gid,name:name||'دک جدید',scenarioId:scenario?.id||null,playerIds:[...game.playerIds],moderatorPercent:pct,assignments:{},created:Date.now()});save()}
+function openDeck(did){let d=db.decks.find(x=>x.id===did);let g=db.games.find(x=>x.id===d.gameId);let s=db.scenarios.find(x=>x.id===d.scenarioId);let players=d.playerIds.map(pid=>db.players.find(p=>p.id===pid)).filter(Boolean);let html=`<div class="modal-head"><h3>برگه ${esc(d.name)}</h3><button class="close" onclick="closeModal()">×</button></div><div class="card"><div class="row between"><b>${esc(g?.name||'بازی')}</b><span class="pill">${esc(s?.name||'بدون سناریو')}</span></div><p>${fa(players.length)} بازیکن · سهم گرداننده ${fa(d.moderatorPercent)}٪</p></div><div class="section-head" style="margin-top:18px"><h3>تقسیم نقش</h3></div><div class="row"><button class="btn" onclick="randomRoles('${d.id}')">تقسیم تصادفی</button><button class="btn secondary" onclick="manualRoles('${d.id}')">تقسیم دستی</button></div><div class="list" style="margin-top:12px">${players.map(p=>`<div class="item"><div class="item-main"><strong>${esc(p.name)}</strong><small>${esc(d.assignments[p.id]||'نقش تعیین نشده')}</small></div></div>`).join('')}</div>`;openModal(html)}
+function randomRoles(did){let d=db.decks.find(x=>x.id===did),s=db.scenarios.find(x=>x.id===d.scenarioId);if(!s||!s.roles.length)return alert('ابتدا برای سناریو نقش تعریف کن.');let pool=[];s.roles.forEach(r=>{for(let i=0;i<r.count;i++)pool.push(r.name)});if(pool.length<d.playerIds.length)return alert('تعداد نقش‌ها از بازیکنان کمتر است. نقش بیشتری تعریف کن.');if(pool.length>d.playerIds.length)pool=pool.slice(0,d.playerIds.length);pool.sort(()=>Math.random()-.5);d.assignments={};d.playerIds.forEach((pid,i)=>d.assignments[pid]=pool[i]);save();openDeck(did)}
+function manualRoles(did){let d=db.decks.find(x=>x.id===did),s=db.scenarios.find(x=>x.id===d.scenarioId);if(!s||!s.roles.length)return alert('ابتدا نقش‌های سناریو را تعریف کن.');let names=s.roles.map(r=>r.name);d.assignments={...d.assignments};for(let pid of d.playerIds){let p=db.players.find(x=>x.id===pid);let choice=prompt('نقش بازیکن '+(p?.name||'')+'\n'+names.join(' / '),d.assignments[pid]||names[0]);if(choice&&names.includes(choice))d.assignments[pid]=choice;}save();openDeck(did)}
+function renderGames(){document.getElementById('gamesList').innerHTML=db.games.length?db.games.map(g=>`<div class="item"><div class="item-main"><strong>${esc(g.name)}</strong><small>${fa(g.playerIds.length)} بازیکن · ${esc(g.date||'بدون تاریخ')}</small></div><button class="btn small" onclick="createDeck('${g.id}')">+ ثبت دک</button></div>`).join(''):'<div class="empty">هنوز بازی‌ای ثبت نشده است.</div>';document.getElementById('decksList').innerHTML=db.decks.length?db.decks.map(d=>`<div class="item"><div class="item-main"><strong>${esc(d.name)}</strong><small>${fa(d.playerIds.length)} بازیکن · ${esc(db.scenarios.find(s=>s.id===d.scenarioId)?.name||'بدون سناریو')}</small></div><button class="btn small secondary" onclick="openDeck('${d.id}')">باز کردن برگه</button></div>`).join(''):'<div class="empty">هنوز دکی ساخته نشده است.</div>'}
+function renderAll(){document.getElementById('statPlayers').textContent=fa(db.players.length);document.getElementById('statGames').textContent=fa(db.games.length);document.getElementById('statDecks').textContent=fa(db.decks.length);renderPlayers();renderGames();renderScenarios()}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+renderAll();
+</script>
+</body></html>
